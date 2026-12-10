@@ -252,7 +252,7 @@ function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
 
                 {result.criteria.map((criterion) => (
                   <div key={criterion.criterion} className="mt-3">
-                    <p className="font-medium text-[#123F3A]">
+                    <p className="font-semibold text-[#123F3A]">
                       {criterion.criterion}: {criterion.status}
                     </p>
                     <p className="text-sm text-gray-600">
