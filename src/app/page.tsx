@@ -1,69 +1,272 @@
-import Image from "next/image";
 
-export default function Home() {
+"use client";
+
+import { useState } from "react";
+import schemesData from "@/lib/schemes.json";
+
+import {
+  evaluateScheme,
+  type ApplicantProfile,
+  type EligibilityResult,
+  type Scheme,
+} from "@/lib/eligibility";
+
+export default function FindSchemesPage() {
+  const [form, setForm] = useState({
+    state: "Uttarakhand",
+    district: "",
+    area: "rural",
+    age: "",
+    income: "",
+    bpl: "unsure",
+    widowed: "yes",
+    deathCertificate: "unsure",
+    gramSabha: "unsure",
+  });
+
+  const [results, setResults] = useState<EligibilityResult[]>([]);
+  const [submitted, setSubmitted] = useState(false);
+
+  function updateField(field: string, value: string) {
+    setForm((previous) => ({
+      ...previous,
+      [field]: value,
+    }));
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const profile: ApplicantProfile = {
+      state: form.state,
+      age: form.age === "" ? null : Number(form.age),
+      income: form.income === "" ? null : Number(form.income),
+      bpl: form.bpl as ApplicantProfile["bpl"],
+      widowed: form.widowed as ApplicantProfile["widowed"],
+      deathCertificate:
+        form.deathCertificate as ApplicantProfile["deathCertificate"],
+      gramSabha: form.gramSabha as ApplicantProfile["gramSabha"],
+    };
+
+    const schemes = schemesData as unknown as Scheme[];
+
+    const evaluatedResults = schemes.map((scheme) =>
+      evaluateScheme(profile, scheme)
+    );
+
+    setResults(evaluatedResults);
+    setSubmitted(true);
+  }
+
+  const inputClass =
+    "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-800 outline-none focus:border-green-700";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-[#F8F6EF] px-5 py-10">
+      <div className="mx-auto max-w-2xl">
+        <a href="/" className="text-2xl font-bold text-[#28664F]">
+          SAHARA<span className="text-amber-500">.</span>
+        </a>
+
+        <div className="mt-10">
+          <p className="text-sm font-semibold tracking-widest text-[#43866B]">
+            YOUR FIRST STEP
+          </p>
+
+          <h1 className="mt-3 text-3xl font-bold text-[#123F3A]">
+            Let's find the support you may qualify for.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-3 text-gray-600">
+            Answer a few simple questions. Your answers help us
+            identify schemes whose published criteria may match.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+
+        <form
+          onSubmit={handleSubmit}
+          className="mt-8 space-y-6 rounded-3xl bg-white p-6 shadow-sm"
+        >
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              State
+            </label>
+            <input className={inputClass} value={form.state} readOnly />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              District
+            </label>
+            <input
+              className={inputClass}
+              placeholder="Enter your district"
+              required
+              value={form.district}
+              onChange={(e) => updateField("district", e.target.value)}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              Do you live in a rural or urban area?
+            </label>
+            <select
+              className={inputClass}
+              value={form.area}
+              onChange={(e) => updateField("area", e.target.value)}
+            >
+              <option value="rural">Rural</option>
+              <option value="urban">Urban</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              What is your age?
+            </label>
+            <input
+              className={inputClass}
+              type="number"
+              min="18"
+              max="120"
+              placeholder="Enter your age"
+              required
+              value={form.age}
+              onChange={(e) => updateField("age", e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              What is your approximate monthly household income?
+            </label>
+            <input
+              className={inputClass}
+              type="number"
+              min="0"
+              placeholder="Income in rupees"
+              value={form.income}
+              onChange={(e) => updateField("income", e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              Do you have a BPL card?
+            </label>
+            <select
+              className={inputClass}
+              value={form.bpl}
+              onChange={(e) => updateField("bpl", e.target.value)}
+            >
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              Are you widowed?
+            </label>
+            <select
+              className={inputClass}
+              value={form.widowed}
+              onChange={(e) => updateField("widowed", e.target.value)}
+            >
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              Do you have your husband's death certificate?
+            </label>
+            <select
+              className={inputClass}
+              value={form.deathCertificate}
+              onChange={(e) => updateField("deathCertificate", e.target.value)}
+            >
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-2 block font-semibold text-[#123F3A]">
+              Have you been selected in an open Gram Sabha meeting?
+            </label>
+            <select
+              className={inputClass}
+              value={form.gramSabha}
+              onChange={(e) => updateField("gramSabha", e.target.value)}
+            >
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="unsure">Not sure</option>
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-[#28664F] px-6 py-4 font-semibold text-white transition hover:bg-[#123F3A]"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            Check My Potential Schemes →
+          </button>
+
+          <p className="text-xs leading-5 text-gray-500">
+            Privacy note: This demo does not ask for Aadhaar numbers,
+            bank details, or certificate uploads. Results are guidance
+            only, not official eligibility approval.
+          </p>
+        </form>
+
+        {submitted && (
+          <section className="mt-8 space-y-4 rounded-2xl bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-bold text-[#123F3A]">
+              Your Scheme Results
+            </h2>
+
+            {results.length === 0 ? (
+              <p>No schemes are currently available in the database.</p>
+            ) : (
+              results.map((result) => (
+                <article
+                  key={result.schemeId}
+                  className="rounded-xl border border-[#DCE7DC] p-5"
+                >
+                  <h3 className="font-bold text-[#28664F]">
+                    {result.schemeName}
+                  </h3>
+
+                  <p className="mt-2 font-semibold">
+                    {result.overallStatus.replaceAll("_", " ")}
+                  </p>
+
+                  {result.criteria.map((criterion) => (
+                    <div key={criterion.criterion} className="mt-3">
+                      <p className="font-medium">
+                        {criterion.criterion}: {criterion.status}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        {criterion.explanation}
+                      </p>
+                    </div>
+                  ))}
+
+                  <p className="mt-4 text-xs text-gray-500">
+                    {result.disclaimer}
+                  </p>
+                </article>
+              ))
+            )}
+          </section>
+        )}
+      </div>
+    </main>
   );
 }

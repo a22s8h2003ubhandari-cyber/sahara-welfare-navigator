@@ -1,0 +1,68 @@
+[
+  {
+    "id": "uk-widow-pension",
+    "officialName": "Uttarakhand Widow Pension Scheme",
+    "hindiName": "उत्तराखंड विधवा पेंशन योजना",
+    "state": "Uttarakhand",
+    "coverage": "state",
+    "department": {
+      "en": "Uttarakhand Social Welfare Department",
+      "hi": "उत्तराखंड समाज कल्याण विभाग"
+    },
+    "recordType": "eligibility",
+    "verificationStatus": "published_needs_revalidation",
+    "eligibility": {
+      "applicantMustBeWidowed": true,
+      "minAge": 18,
+      "maxMonthlyIncome": 4000,
+      "bplAlternative": true,
+      "gramSabhaSelection": true,
+      "husbandDeathCertificate": true
+    },
+    "documents": [
+      {
+        "id": "income-or-bpl",
+        "en": "Income certificate (Rs. 4,000 per month from all sources, issued online) or photocopy of BPL card",
+        "hi": "आय प्रमाण पत्र (सभी स्रोतों से ₹4,000 प्रति माह, ऑनलाइन जारी) या बीपीएल कार्ड की फोटोकॉपी"
+      },
+      {
+        "id": "family-register-or-ration-card",
+        "en": "Copy of family register issued by the VPDO (rural applicants) or photocopy of ration card (urban applicants)",
+        "hi": "परिवार रजिस्टर की प्रति, जो ग्राम पंचायत विकास अधिकारी (VPDO) द्वारा जारी हो (ग्रामीण आवेदक), या राशन कार्ड की फोटोकॉपी (शहरी आवेदक)"
+      },
+      {
+        "id": "death-certificate",
+        "en": "Copy of the death certificate of the applicant's husband",
+        "hi": "आवेदक के पति के मृत्यु प्रमाण पत्र की प्रति"
+      },
+      {
+        "id": "meeting-proposal",
+        "en": "Copy of the proposal selected in the open meeting of Gram Panchayat/Councilor",
+        "hi": "ग्राम पंचायत/पार्षद की खुली बैठक में चुने गए प्रस्ताव की प्रति"
+      },
+      {
+        "id": "certified-photo",
+        "en": "Certified photo of the applicant (from Pradhan/VPDO/Sabhashad/Councillor)",
+        "hi": "आवेदक का प्रमाणित फोटो (प्रधान/VPDO/सभासद/पार्षद द्वारा प्रमाणित)"
+      },
+      {
+        "id": "bank-passbook",
+        "en": "Photocopy of CBS bank account passbook",
+        "hi": "सीबीएस बैंक खाते की पासबुक की फोटोकॉपी"
+      },
+      {
+        "id": "aadhaar-copy",
+        "en": "Photocopy of Aadhaar card",
+        "hi": "आधार कार्ड की फोटोकॉपी"
+      }
+    ],
+    "applicationUrl": "https://ssp.uk.gov.in/OnlineRegistration/FrmWidowOnlineApplicationForm.aspx",
+    "sourceUrls": [
+      "https://socialwelfare.uk.gov.in/service/widow-pension/"
+    ],
+    "sourceLastUpdated": "2025-10-24",
+    "lastChecked": "2026-12-08",
+    "translationStatus": "drafted_needs_native_review",
+    "notes": "Rules and documents copied from the department page (page footer: Last Updated 24.10.2025). The application URL is the one printed on that page; the portal itself was not opened during checking. 'applicantMustBeWidowed' is implied by the scheme name, not a separately listed criterion. Current rules still need reconfirmation with the department."
+  }
+]
