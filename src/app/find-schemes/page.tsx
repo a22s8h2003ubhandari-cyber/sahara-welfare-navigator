@@ -246,15 +246,15 @@ function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
                   {result.schemeName}
                 </h3>
 
-                <p style={{ color: "#123F3A" }} className="mt-2 font-bold">
-                  {result.overallStatus.replaceAll("_", " ")}
-                </p>
+                <p className="mt-2 font-bold text-[#28664F]">
+  {result.overallStatus.replaceAll("_", " ")}
+</p>
 
                 {result.criteria.map((criterion) => (
                   <div key={criterion.criterion} className="mt-3">
-                  <p style={{ color: "#123F3A" }} className="font-semibold">
+                 <p className="mt-3 font-bold text-[#123F3A]">
   {criterion.criterion}: {criterion.status}
-</p>
+</p> 
                     <p className="text-sm font-medium text-[#374151]">
                       {criterion.explanation}
                     </p>
